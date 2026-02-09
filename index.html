@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Padila ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- RESET CSS --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            overflow: hidden; 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #4e54c8; /* Fallback color */
+        }
+
+        /* --- BACKGROUND ANIMASI --- */
+        .area {
+            background: linear-gradient(to left, #8f94fb, #4e54c8);  
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            z-index: -1;
+            /* Warna Gradient Bergerak */
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- PARTIKEL MELAYANG (FLOATING SQUARES) --- */
+        .circles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .circles li {
+            position: absolute;
+            display: block;
+            list-style: none;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            animation: animate 25s linear infinite;
+            bottom: -150px;
+        }
+
+        .circles li:nth-child(1) { left: 25%; width: 80px; height: 80px; animation-delay: 0s; }
+        .circles li:nth-child(2) { left: 10%; width: 20px; height: 20px; animation-delay: 2s; animation-duration: 12s; }
+        .circles li:nth-child(3) { left: 70%; width: 20px; height: 20px; animation-delay: 4s; }
+        .circles li:nth-child(4) { left: 40%; width: 60px; height: 60px; animation-delay: 0s; animation-duration: 18s; }
+        .circles li:nth-child(5) { left: 65%; width: 20px; height: 20px; animation-delay: 0s; }
+        .circles li:nth-child(6) { left: 75%; width: 110px; height: 110px; animation-delay: 3s; }
+        .circles li:nth-child(7) { left: 35%; width: 150px; height: 150px; animation-delay: 7s; }
+        .circles li:nth-child(8) { left: 50%; width: 25px; height: 25px; animation-delay: 15s; animation-duration: 45s; }
+        .circles li:nth-child(9) { left: 20%; width: 15px; height: 15px; animation-delay: 2s; animation-duration: 35s; }
+        .circles li:nth-child(10){ left: 85%; width: 150px; height: 150px; animation-delay: 0s; animation-duration: 11s; }
+
+        @keyframes animate {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+                border-radius: 0;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+                border-radius: 50%;
+            }
+        }
+
+        /* --- CARD STYLE (GLASSMORPHISM) --- */
+        .card {
+            background: rgba(255, 255, 255, 0.85); /* Sedikit lebih putih agar teks jelas */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 350px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            
+            position: relative;
+            z-index: 10;
+            animation: popIn 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+
+        /* --- GAMBAR --- */
+        .img-box {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            background: #fff; /* Fallback jika gambar gagal load */
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        .greetings {
+            font-size: 1.4rem;
+            color: #ff6b81;
+            margin-bottom: 5px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* --- PERBAIKAN NAMA DISINI --- */
+        .name-container {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8rem;
+            color: #ff4757; /* Warna Solid, Tidak Transparan */
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 5px rgba(255, 71, 87, 0.3); /* Sedikit bayangan */
+        }
+
+        /* Animasi huruf satu per satu */
+        .greetings span, .name-container span {
+            display: inline-block;
+            animation: bounce 1s infinite alternate;
+        }
+
+        /* Delay Animasi agar bergelombang */
+        .name-container span:nth-child(1) { animation-delay: 0.1s; }
+        .name-container span:nth-child(2) { animation-delay: 0.2s; }
+        .name-container span:nth-child(3) { animation-delay: 0.3s; }
+        .name-container span:nth-child(4) { animation-delay: 0.4s; }
+        .name-container span:nth-child(5) { animation-delay: 0.5s; }
+        .name-container span:nth-child(6) { animation-delay: 0.6s; }
+
+        .description {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        /* --- TOMBOL --- */
+        .button button {
+            background: linear-gradient(90deg, #ff6b81, #ff4757);
+            border: none;
+            border-radius: 50px;
+            padding: 14px 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .button button:hover::after {
+            left: 100%;
+        }
+
+        .button button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.6);
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-5px); }
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5) translateY(50px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="area">
+        <ul class="circles">
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <div class="img-box">
+            <img src="cajita.webp" alt="Hadiah Spesial">
+        </div>
+
+        <div class="greetings">
+            <span>H</span><span>A</span><span>L</span><span>O</span>
+        </div>
+
+        <div class="name-container">
+            <span>P</span><span>a</span><span>d</span><span>i</span><span>l</span><span>a</span>
+        </div>
+
+        <div class="description">
+            Aku punya sesuatu<br> yang spesial untukmu,<br>"aku harap kamu menyukainya"
+        </div>
+
+        <div class="button">
+            <button onclick="window.location.href='FLORES.html'">
+                KLIK DI SINI
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
